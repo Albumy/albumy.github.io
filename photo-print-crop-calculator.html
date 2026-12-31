@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Photo print size and crop calculator | Albumy Field Kit</title>
+<meta name="description" content="Preview a photo at common print sizes, move the crop and check how many pixels per inch you’ll have. Works locally with or without a JPEG.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css">
+
+<link rel="canonical" href="https://albumy.github.io/photo-print-crop-calculator.html">
+<script defer src="tools.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-tool="print">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Albumy<span>Field Kit</span></a>
+<a class="back" href="index.html">← All tools</a></header>
+<main id="main"><div class="intro"><div><div class="kicker">08 &nbsp; / &nbsp; Print</div>
+<h1>Print crop preview</h1><p>That group photo looks fine on your screen. Will everyone still fit when the couple orders an 8&#160;×&#160;10? Try the print size below and move the crop.</p></div><div class="seal c7"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 9v63h65M10 27h65v63M16 80h45M84 20v42"/><path d="M33 61l11-14 7 8 6-6 10 12Z"/><circle cx="61" cy="39" r="4"/></svg></div></div>
+<form id="print-form"><div class="split"><section class="panel"><h2>Photo size</h2>
+<p>Type in the pixel dimensions or choose a JPEG up to 50 MB to see the crop on your photo. It stays in this tab.</p>
+<label class="browse">Preview a JPEG (optional)<input type="file" id="image" accept="image/jpeg,.jpg,.jpeg"></label>
+<p id="image-note" role="status"></p>
+<div class="grid"><label>Width<span class="input"><input type="number" name="width" id="width" min="1" max="100000" step="1" value="6000" required><span>px</span></span></label>
+<label>Height<span class="input"><input type="number" name="height" id="height" min="1" max="100000" step="1" value="4000" required><span>px</span></span></label>
+</div><h2>Print size</h2>
+<label>Paper size in inches<select id="paper">
+<option value="6,4">4 × 6</option><option value="7,5">5 × 7</option><option value="10,8" selected>8 × 10</option><option value="12,8">8 × 12</option><option value="14,11">11 × 14</option><option value="20,16">16 × 20</option><option value="30,20">20 × 30</option><option value="12,12">12 × 12</option><option value="custom">Custom size</option>
+</select></label>
+<div class="grid" id="custom" hidden><label>First side<span class="input"><input type="number" name="sideA" id="sideA" min="0.1" max="300" step="any" value="10" required><span>in</span></span></label>
+<label>Second side<span class="input"><input type="number" name="sideB" id="sideB" min="0.1" max="300" step="any" value="8" required><span>in</span></span></label>
+</div>
+<label class="tick"><input type="checkbox" id="flip"> Rotate the paper 90°</label>
+<label>Move the crop<input type="range" id="offset" min="0" max="100" value="50" aria-describedby="direction"></label>
+<p id="direction"></p><div class="actions"><button type="button" id="center">Center crop</button><button type="reset" class="quiet">Reset &amp; clear photo</button></div>
+</section><aside class="result"><span class="kicker">Print preview</span>
+<canvas id="preview" width="840" height="530" role="img" aria-label="Crop preview. The darkened edges are outside the print."></canvas>
+<div aria-live="polite"><h2 id="total"></h2><dl><div><dt>Pixels in the print</dt><dd id="kept"></dd></div><div><dt>Print resolution</dt><dd id="ppi"></dd></div><div><dt>Area trimmed</dt><dd id="loss"></dd></div></dl><p id="status"></p></div>
+</aside></div></form>
+<section class="note"><h2>Need to keep everyone in the frame?</h2><p>For a 6,000 × 4,000 photo, try 8 × 12 instead of 8 × 10. It keeps the full frame. If the couple already has an 8 × 10 frame, ask the lab about adding borders.</p><p>The shaded part falls outside the print. This preview fills the paper edge to edge. Check the lab’s final proof for bleed or extra trimming. Moving the crop here doesn’t edit your original.</p></section>
+<noscript>Turn on JavaScript to use this tool.</noscript>
+<p class="further">Ordering a wedding album? <a href="zno-vs-albumy.html">See what to check across a two-page spread.</a></p>
+<nav class="related" aria-label="Related tools"><a href="jpeg-exif-viewer.html">JPEG metadata viewer →</a><a href="lightroom-favorites-converter.html">Lightroom favorites →</a></nav>
+</main>
+<footer><div>Built by <a href="https://albumy.pro/" rel="noreferrer">Albumy</a> · <a href="mailto:support@albumy.pro">support@albumy.pro</a></div>
+<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a></div></footer>
+</body></html>

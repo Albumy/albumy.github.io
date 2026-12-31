@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Wedding film bitrate and upload calculator | Albumy Field Kit</title>
+<meta name="description" content="Estimate wedding film file size from video and audio bitrate, or calculate upload time for a finished export.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css">
+
+<link rel="canonical" href="https://albumy.github.io/wedding-film-bitrate-calculator.html">
+<script defer src="tools.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-tool="film">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Albumy<span>Field Kit</span></a>
+<a class="back" href="index.html">← All tools</a></header>
+<main id="main"><div class="intro"><div><div class="kicker">06 &nbsp; / &nbsp; Film</div>
+<h1>Film size &amp; upload time</h1><p>A 10-minute film at 40 Mbps is about 3 GB. Enter your own export settings and the upload speed you get at the studio.</p></div><div class="seal c5"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="22" width="78" height="56" rx="5"/><path d="M11 33h78M11 67h78M24 22v11m13-11v11m13-11v11m13-11v11m13-11v11M24 67v11m13-11v11m13-11v11m13-11v11m13-11v11M43 41v18l15-9z"/></svg></div></div>
+<form id="film-form"><div class="split">
+<section class="panel"><h2>How big is the export?</h2>
+<label class="tick"><input type="checkbox" id="known"> I already have the file size</label>
+<div class="grid" id="estimate-size"><label>Film length<span class="input"><input type="number" name="minutes" id="minutes" min="0" max="1440" step="1" value="10" required><span>min</span></span></label>
+<label>Extra seconds<span class="input"><input type="number" name="seconds" id="seconds" min="0" max="59" step="1" value="0" required><span>sec</span></span></label>
+<label>Average video bitrate<span class="input"><input type="number" name="video" id="video" min="0.01" max="10000" step="any" value="40" required><span>Mbps</span></span></label>
+<label>Audio bitrate<span class="input"><input type="number" name="audio" id="audio" min="0" max="100000" step="any" value="320" required><span>kbps</span></span></label>
+</div>
+<div class="grid" id="file-size" hidden><label>Size of the file<span class="input"><input type="number" name="knownGB" id="knownGB" min="0.001" max="100000" step="any" value="3" required><span>GB</span></span></label>
+</div>
+<h2>Your connection</h2><div class="grid"><label>Upload speed<span class="input"><input type="number" name="speed" id="speed" min="0.01" max="100000" step="any" value="20" required><span>Mbps</span></span></label>
+<label>Extra time for slowdowns<span class="input"><input type="number" name="slack" id="slack" min="0" max="500" step="any" value="15" required><span>%</span></span></label>
+</div><div class="actions"><button type="button" data-print>Print / PDF</button><button type="reset" class="quiet">Reset</button></div></section>
+<aside class="result" aria-live="polite"><span class="kicker">Allow about</span><strong id="total"></strong><dl><div><dt>File size</dt><dd id="fileGB"></dd></div><div><dt>At full speed</dt><dd id="ideal"></dd></div><div><dt>Extra time</dt><dd id="extra"></dd></div></dl><p id="status"></p></aside></div></form>
+<details open><summary>My speed test says 500 Mbps. Why is this taking so long?</summary>
+<p>Check the smaller number labeled “upload.” You might get 500 Mbps down and only 20 Mbps up. At 20 Mbps, a 3 GB film takes 20 minutes if the connection holds steady.</p>
+<p>For a film you haven’t exported yet, add the video and audio rates in Mbps, multiply by the length in seconds and divide by 8,000 to get GB. The actual file can vary a bit. Once you have it, use its size instead. The estimated time covers the upload only. Your gallery may need more time to process the film.</p></details>
+<noscript>Turn on JavaScript to use this tool.</noscript>
+<p class="further">Delivering the film a few weeks later? <a href="pic-time-vs-albumy.html">Compare how Pic-Time and Albumy handle that.</a></p>
+<nav class="related" aria-label="Related tools"><a href="wedding-photography-storage-calculator.html">Storage calculator →</a><a href="wedding-gallery-delivery-checklist.html">Gallery delivery checklist →</a></nav>
+</main>
+<footer><div>Built by <a href="https://albumy.pro/" rel="noreferrer">Albumy</a> · <a href="mailto:support@albumy.pro">support@albumy.pro</a></div>
+<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a></div></footer>
+</body></html>

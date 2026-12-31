@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Wedding family photo list and timeline | Albumy Field Kit</title>
+<meta name="description" content="Make a printable wedding family photo list with a start time for each group and a few extra minutes to get everyone together.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kit.css">
+
+<link rel="canonical" href="https://albumy.github.io/family-photo-list.html">
+<script defer src="tools.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-tool="family">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Albumy<span>Field Kit</span></a>
+<a class="back" href="index.html">← All tools</a></header>
+<main id="main"><div class="intro"><div><div class="kicker">07 &nbsp; / &nbsp; Plan</div>
+<h1>Family photo list</h1><p>“Immediate family” can mean six people or sixteen. Ask the couple for names, then put each group on its own line in the order you want to shoot.</p></div><div class="seal c6"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="32" r="14"/><circle cx="22" cy="42" r="10"/><circle cx="78" cy="42" r="10"/><path d="M25 79v-6a25 23 0 0 1 50 0v6zM25 72H6v-5a16 14 0 0 1 24-10m45 15h19v-5a16 14 0 0 0-24-10"/></svg></div></div>
+<div class="split"><section class="panel">
+<h2>Who’s in each photo?</h2><p>You can edit the example below or clear it and paste your own list. Leave a blank line between families if that helps.</p>
+<label>One group per line<textarea rows="7" id="groups" maxlength="8000" autocomplete="off">Couple with both families
+Couple with grandparents
+Couple with parents and siblings
+Couple with parents
+Couple with siblings</textarea></label>
+<div class="actions"><button type="button" id="clear" class="quiet">Clear list</button><button type="button" id="sample" class="quiet">Use example</button></div>
+<div class="grid"><label>Start time<input type="time" required value="16:30" id="start"></label><label>Time per group<span class="input"><input type="number" name="perGroup" id="perGroup" min="1" max="60" step="1" value="3" required><span>min</span></span></label>
+<label>Gather everyone first<span class="input"><input type="number" name="gather" id="gather" min="0" max="120" step="1" value="5" required><span>min</span></span></label>
+<label>Time you have<span class="input"><input type="number" name="window" id="window" min="1" max="1440" step="1" value="20" required><span>min</span></span></label>
+</div>
+<p>Your list stays in this tab. Save a copy before you leave the page.</p></section>
+<aside class="result" aria-live="polite"><span class="kicker">Estimated finish</span><strong id="total"></strong>
+<dl><div><dt>Groups</dt><dd id="count"></dd></div><div><dt>Time needed</dt><dd id="minutesNeeded"></dd></div></dl><p id="status"></p></aside></div>
+<section class="note schedule"><h2>Family photos</h2><p id="start-note"></p>
+<ol id="times"></ol>
+<textarea id="copytext" class="offscreen" aria-label="Schedule to copy" tabindex="-1" readonly></textarea>
+<div class="actions"><button id="copy">Copy schedule</button><button id="download" class="quiet">Save list</button><button data-print class="quiet">Print / PDF</button><span id="feedback" role="status"></span></div>
+<p class="tip">Ask the couple for one person on each side who can call out names. Finding Uncle Joe is a lot easier when someone knows what he looks like.</p>
+</section>
+<noscript>Turn on JavaScript to use this tool.</noscript>
+<p class="further">Putting together a wedding book? <a href="zno-vs-albumy.html">Separate the photo picks from the final layout approval.</a></p>
+<nav class="related" aria-label="Related tools"><a href="wedding-photography-business-toolkit.html">Wedding pricing &amp; emails →</a><a href="wedding-gallery-delivery-checklist.html">Gallery delivery checklist →</a></nav>
+</main>
+<footer><div>Built by <a href="https://albumy.pro/" rel="noreferrer">Albumy</a> · <a href="mailto:support@albumy.pro">support@albumy.pro</a></div>
+<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a></div></footer>
+</body></html>

@@ -4,28 +4,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Photo EXIF viewer | Albumy Field Kit</title>
-<meta name="description" content="Inspect camera settings and check for a GPS tag before sharing a photo. The file stays on your device.">
+<title>JPEG EXIF viewer | Albumy Field Kit</title>
+<meta name="description" content="Read JPEG EXIF camera settings and check for a GPS tag in your browser. Your photo stays on your device.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="kit.css">
-<script defer src="tools.js"></script><script defer src="exif.js"></script><script defer src="app.js"></script>
+
 <link rel="canonical" href="https://albumy.github.io/jpeg-exif-viewer.html">
+<script defer src="tools.js"></script>
+<script defer src="exif.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body data-tool="exif">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Albumy<span>Field Kit</span></a>
 <a class="back" href="index.html">← All tools</a></header>
 <main id="main"><div class="intro"><div><div class="kicker">05 &nbsp; / &nbsp; Inspect</div>
- <h1>Photo EXIF viewer</h1><p>Inspect camera settings and check for a GPS tag before sharing a photo. The file stays on your device.</p></div><div class="seal c4"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="44" r="30"/><circle cx="45" cy="44" r="23"/><path d="M65 67l19 19M28 40v-9h9m16 0h9v9m0 9v9h-9m-16 0h-9v-9"/><circle cx="45" cy="44" r="4"/></svg></div></div>
-<div class="split"><section class="panel"><h2>Select a photo</h2>
-<p>Choose one JPEG up to 50 MB. The reader checks the file header in your browser. It never uploads or changes the original.</p>
+<h1>JPEG EXIF viewer</h1><p>Before you share a photo from someone’s home, check whether the JPEG still includes a location tag. You can also see which lens and settings you used.</p></div><div class="seal c4"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="44" r="30"/><circle cx="45" cy="44" r="23"/><path d="M65 67l19 19M28 40v-9h9m16 0h9v9m0 9v9h-9m-16 0h-9v-9"/><circle cx="45" cy="44" r="4"/></svg></div></div>
+<div class="split"><section class="panel"><h2>Choose a JPEG</h2>
+<p>Use the copy you’re about to send, up to 50 MB. This check runs in your browser and leaves the photo alone.</p>
 <label class="browse" id="drop">Drop a JPEG here or browse<input type="file" id="photo" accept="image/jpeg,.jpeg,.jpg"></label>
 <p id="filename"></p><button id="clear" class="quiet">Clear photo</button>
-</section><section class="result"><span class="kicker">Metadata report</span><h2 id="photo-title">Waiting for a JPEG</h2>
+</section><section class="result"><span class="kicker">What’s in the file</span><h2 id="photo-title">Waiting for a JPEG</h2>
 <dl id="fields"></dl><p id="status" role="status"></p></section></div>
-<section class="note"><h2>Before you share</h2><p>This reader flags an EXIF GPS pointer without showing coordinates. It skips owner names, serial numbers, thumbnails and copyright fields. It does not inspect XMP, IPTC or the image itself for location clues. A missing GPS flag cannot guarantee privacy.</p><p>To remove location data, export a fresh copy without location metadata from your editor, then check the new file. Capture times reflect the camera clock.</p></section>
-<noscript>Enable JavaScript to use the interactive features.</noscript>
+<section class="note"><h2>What if there’s a GPS tag?</h2>
+<p>Export a fresh copy with location sharing turned off in your editor. Drop that copy here and check it again.</p>
+<p>This checks for a GPS entry in EXIF and keeps the coordinates hidden. It skips names, camera serial numbers and copyright details. Location clues can still show up in other metadata, like XMP or IPTC, or in the photo itself.</p></section>
+<noscript>Turn on JavaScript to use this tool.</noscript>
+<p class="further">Sharing photos outside the family? <a href="shootproof-vs-albumy.html">Check who can download the original files.</a></p>
+<nav class="related" aria-label="Related tools"><a href="photo-print-crop-calculator.html">Print crop preview →</a><a href="wedding-gallery-delivery-checklist.html">Gallery delivery checklist →</a></nav>
 </main>
-<footer><div>Made by <a href="https://albumy.pro/" rel="noreferrer">Albumy ↗︎</a> for wedding photographers</div>
-<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a> &nbsp; · &nbsp; <a href="mailto:support@albumy.pro">support@albumy.pro</a></div></footer>
+<footer><div>Built by <a href="https://albumy.pro/" rel="noreferrer">Albumy</a> · <a href="mailto:support@albumy.pro">support@albumy.pro</a></div>
+<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a></div></footer>
 </body></html>

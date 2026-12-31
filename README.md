@@ -1,58 +1,50 @@
 # Albumy Field Kit
 
-Five free tools for wedding photographers. Plan archive space, turn a client selection into a Lightroom search, deliver a gallery, price a job and review photo metadata.
+A couple sends you 80 favorites. The filenames all end in `-Edit.jpg`, and the files in Lightroom are RAWs. [Paste the list here](https://albumy.github.io/lightroom-favorites-converter.html), trim the extra bit and search for the photos together.
 
-**[Open the Field Kit](https://albumy.github.io/)** · [Download the offline ZIP](https://github.com/Albumy/albumy.github.io/archive/refs/heads/main.zip)
+That’s one of eight tools you can use in your browser.
 
-To work offline, extract the whole folder and open `index.html` in a modern browser. No build, account or dependencies required.
+**[Open the Field Kit](https://albumy.github.io/)** · [Download all eight tools](https://github.com/Albumy/albumy.github.io/archive/refs/heads/main.zip)
 
-| Tool | What you can do |
-| --- | --- |
-| [Wedding photography storage calculator](https://albumy.github.io/wedding-photography-storage-calculator.html) | Estimate space per job, per year and across backup drives. Adjust retention and free space. Print the estimate. |
-| [Lightroom favorites converter](https://albumy.github.io/lightroom-favorites-converter.html) | Drop folder paths, remove an export suffix, deduplicate selections and save a text list. |
-| [Wedding gallery delivery checklist](https://albumy.github.io/wedding-gallery-delivery-checklist.html) | Track 20 steps from verifying originals to confirming the client download. Print a copy for each wedding. |
-| [Wedding photography business toolkit](https://albumy.github.io/wedding-photography-business-toolkit.html) | Include editing time, overhead and transaction fees in a quote. Adapt three email templates. |
-| [JPEG EXIF viewer](https://albumy.github.io/jpeg-exif-viewer.html) | Inspect exposure, camera, lens, dimensions and capture time when present. Flag a GPS pointer without displaying coordinates. |
+## Before the wedding
 
-## Work through an example
+- [Wedding pricing and emails](https://albumy.github.io/wedding-photography-business-toolkit.html) helps you include editing, travel and a second shooter in a quote. There are three emails you can edit, including one to sort out family photos.
+- [Family photo list](https://albumy.github.io/family-photo-list.html) gives each group a time slot. Print it for the person calling out names or save a text copy to your phone.
 
-A studio shoots 24 weddings a year. For a typical wedding it keeps 3,200 originals averaging 35 MB each, 700 exports averaging 7 MB each and 10 GB of films. That makes 126.9 GB per wedding. With three years of retention, three copies and 20% of each drive kept free, it needs about **34.26 TB** total. Use decimal units and round up for actual drive purchases.
+## Back at the studio
 
-A client sends a selection like this.
+- [Storage calculator](https://albumy.github.io/wedding-photography-storage-calculator.html) shows how much room a season of weddings takes on each drive, including the space you want to leave free.
+- [Lightroom favorites converter](https://albumy.github.io/lightroom-favorites-converter.html) turns a gallery export into a filename search. Check the results for partial matches before you edit.
+- [Wedding film calculator](https://albumy.github.io/wedding-film-bitrate-calculator.html) estimates the size of an export and how long it’ll take to upload. If you have the finished film, enter the file size directly.
 
-```csv
-Filename,Collection
-DSC_1022-Edit.jpg,Portraits
-DSC_1157-Edit.jpg,Ceremony
-DSC_1022-Edit.jpg,Prints
-```
+## Before you send the link
 
-Enter `-Edit` in the suffix field. The two unique terms are `DSC_1022 DSC_1157`. In Lightroom Classic, select the relevant folder in Library and use **Text → Filename → Contains**. Verify each result, especially for short or repeated file numbers. See [Adobe’s Library filter guide](https://helpx.adobe.com/lightroom-classic/help/finding-photos-catalog.html). This is a filename search aid. It cannot access a Lightroom catalog.
+- [JPEG EXIF viewer](https://albumy.github.io/jpeg-exif-viewer.html) shows camera settings and flags GPS tags. It leaves the photo alone and keeps the coordinates hidden.
+- [Print crop preview](https://albumy.github.io/photo-print-crop-calculator.html) shows what an 8 × 10 would cut off. Try it with the actual JPEG or just the pixel dimensions.
+- [Gallery delivery checklist](https://albumy.github.io/wedding-gallery-delivery-checklist.html) walks you through the guest link and downloads. You can tick off all 20 items on your phone or print the list.
 
-For quotes, divide labor plus expenses and allocated overhead by the fraction remaining after fees and target margin. For example, $3,110 in costs, a 3% fee and a 20% margin give a working price of $4,038.96 before taxes. Adjust for your own payment terms.
+## Comparing galleries
 
-## Privacy and limits
+[Read the six-way comparison](https://albumy.github.io/wedding-gallery-comparison.html) or start with a specific question.
 
-- The tools run in your browser. They include no analytics, web fonts, third-party scripts or upload endpoints. Opening a hosted page sends ordinary page requests to the web host. Use the downloaded copy to work entirely offline.
-- The checklist saves only checkmarks in browser storage when available. It holds one job at a time. Save a PDF before resetting. Some browsers restrict storage for local files.
-- The converter accepts UTF-8 CSV, TSV or plain text up to 2 MB. Use a Filename header for multi-column exports. Names containing spaces may produce extra search matches.
-- The reader accepts JPEGs up to 50 MB and scans selected standard EXIF fields. It does not edit images, remove metadata or inspect every way a file can contain location information.
-- Clipboard and downloaded files remain under your control. Avoid sharing client files, names or private links in issues.
+- [Pixieset vs Albumy](https://albumy.github.io/pixieset-vs-albumy.html) · The couple picked 40 photos. Which RAWs are they?
+- [Pic-Time vs Albumy](https://albumy.github.io/pic-time-vs-albumy.html) · The gallery went out in May. The film is ready in June.
+- [ShootProof vs Albumy](https://albumy.github.io/shootproof-vs-albumy.html) · The florist needs six photos. The couple gets all 800.
+- [Zenfolio vs Albumy](https://albumy.github.io/zenfolio-vs-albumy.html) · Can you try a new gallery without moving your website?
+- [Zno vs Albumy](https://albumy.github.io/zno-vs-albumy.html) · Did they approve the photos or the actual album?
 
-## Development
+## Using the tools offline
 
-Use a modern browser or serve the project directory locally with `python3 -m http.server 8080 --bind 127.0.0.1`. Run the dependency-free tests with Node.js 20 or newer.
+Unzip the download and open `index.html` in your browser. Keep the files together in the same folder. You don’t need an account, a server or a build step.
 
-```sh
-node --test tools.test.js
-```
+Photos and client lists stay in the browser. There are no analytics or upload endpoints. Only the delivery checklist saves progress between visits, and it keeps one set of checkmarks in browser storage. Save a PDF before you start another wedding. Email drafts and family lists are temporary, so copy anything you want to keep.
 
-The five pages share `kit.css` and `app.js`. Pure calculations and text parsing live in `tools.js`. The bounded JPEG reader lives in `exif.js`. For static hosting, publish the project root, preserving relative paths. The included .nojekyll file supports GitHub Pages.
+## Working on the code
 
-Contributions are welcome. Include a small synthetic fixture for an import or EXIF change. Check keyboard navigation and narrow screens before submitting.
+Run `node --test tools.test.js` with Node.js 20 or newer. The calculations and filename parser are in `tools.js`. The JPEG metadata reader is in `exif.js`. The pages share `kit.css` and `app.js`.
 
-## License and contact
+If a file gives you trouble, include a made-up example when you open an issue. Please keep real names, wedding photos and gallery links private.
 
-[MIT](LICENSE) · [Albumy](https://albumy.pro/) · [support@albumy.pro](mailto:support@albumy.pro)
+[MIT license](LICENSE) · [Albumy](https://albumy.pro/) · [support@albumy.pro](mailto:support@albumy.pro)
 
-Lightroom is a trademark of Adobe. This independent toolkit is unaffiliated with Adobe.
+Lightroom is a trademark of Adobe. This project is independent of Adobe.

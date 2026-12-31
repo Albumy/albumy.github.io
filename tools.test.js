@@ -68,3 +68,40 @@ test('truncated TIFF and invalid JPEG fail safely', () => {
   assert.throws(() => inspectJpeg(new ArrayBuffer(0)));
   assert.throws(() => inspectJpeg(Uint8Array.from([255,216,255,225,255,255]).buffer));
 });
+
+const {film, schedule, crop} = require('./tools.js');
+test('export includes audio and converts bits to bytes', () => {
+  const r = film({minutes:10,seconds:0,video:40,audio:320,speed:20,slack:15});
+  assert.equal(r.gb,3.024);
+  assert.ok(Math.abs(r.total-1391.04)<1e-6);
+});
+test('a finished file overrides the estimated bitrate', () => {
+  const r = film({knownGB:3,speed:20,slack:15});
+  assert.equal(r.ideal,1200);
+  assert.equal(r.total,1380);
+  assert.throws(() => film({minutes:0,seconds:0}));
+});
+test('skip blank lines and gather once before the first group', () => {
+  const r = schedule({groups:'One\n \nTwo\nThree',start:'11:52',gather:5,perGroup:3,available:12});
+  assert.equal(r.rows[0].at,'11:57 AM');
+  assert.equal(r.rows[1].at,'12:00 PM');
+  assert.equal(r.end,'12:06 PM');
+  assert.equal(r.left,-2);
+});
+test('a group list can cross midnight', () => {
+  const r = schedule({groups:'One',start:'23:58',gather:0,perGroup:2,available:2});
+  assert.equal(r.end,'12:00 AM (+1d)');
+  assert.equal(r.left,0);
+  assert.throws(() => schedule({groups:'   '}));
+});
+test('an 8 by 10 trims 500 pixels off each side of a 6000 by 4000 photo', () => {
+  const r = crop({width:6000,height:4000,sides:[8,10],flip:false,position:50});
+  assert.deepEqual([r.x,r.y,r.w,r.h,r.ppi],[500,0,5000,4000,500]);
+});
+test('paper follows the orientation of a portrait unless rotated', () => {
+  const opts = {width:4000,height:6000,sides:[12,8],flip:false,position:0};
+  assert.equal(crop(opts).loss,0);
+  const r = crop({...opts,flip:true,position:100});
+  assert.equal(r.y+r.h,opts.height);
+  assert.equal(r.paperW,12);
+});

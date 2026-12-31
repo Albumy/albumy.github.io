@@ -15,7 +15,7 @@ const FieldTools = (() => {
     const hours = shoot + edit + admin;
     const labor = hours * rate;
     const cost = labor + expense + overhead;
-    if (margin + fee >= 100) throw new RangeError('Margin and payment fees together must stay below 100%.');
+    if (margin + fee >= 100) throw new RangeError('Your margin and card fee need to add up to less than 100%.');
     const price = cost / (1 - (margin + fee) / 100);
     return {hours, labor, cost, price, fees: price * fee / 100, profit: price * margin / 100};
   }
@@ -72,6 +72,45 @@ const FieldTools = (() => {
     return {names: [...names.values()], skipped, duplicates, ambiguous};
   }
 
-  return {capacity, estimate, favorites};
+  // Decimal GB and Mbps. The optional known file size includes audio.
+  function film({minutes, seconds, video, audio, knownGB, speed, slack}) {
+    const length = minutes * 60 + seconds;
+    if (knownGB == null && !length) throw new Error('Enter a film length longer than zero.');
+    const gb = knownGB ?? (video + audio / 1000) * length / 8000;
+    const ideal = gb * 8000 / speed;
+    const extra = ideal * slack / 100;
+    return {gb, ideal, extra, total: ideal + extra};
+  }
+
+  function clock(t) {
+    const n = t % 1440;
+    const days = Math.floor(t / 1440);
+    const time = (Math.floor(n / 60) % 12 || 12) + ':' + String(n % 60).padStart(2,'0');
+    return time + (n >= 720 ? ' PM' : ' AM') + (days ? ' (+' + days + 'd)' : '');
+  }
+  function schedule({groups, start, perGroup, gather, available}) {
+    const names = groups.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (!names.length) throw new Error('Add a group to start your list.');
+    if (names.length > 100) throw new Error('Use up to 100 groups per list.');
+    const [hours, minutes] = start.split(':').map(Number);
+    const first = hours * 60 + minutes + gather;
+    const needed = gather + names.length * perGroup;
+    const rows = names.map((label,i) => ({label, at:clock(first + i * perGroup)}));
+    return {rows, needed, left: available - needed, start: clock(first - gather), end: clock(first + names.length * perGroup)};
+  }
+
+  function crop({width, height, sides, flip, position}) {
+    const [long, short] = [Math.max(...sides), Math.min(...sides)];
+    const [paperW,paperH] = (width >= height) !== flip ? [long,short] : [short,long];
+    const ppi = Math.min(width / paperW, height / paperH);
+    const w = Math.min(width, paperW * ppi);
+    const h = Math.min(height, paperH * ppi);
+    const x = (width - w) * (position / 100);
+    const y = (height - h) * (position / 100);
+    const loss = Math.max(0, 100 * (1 - w * h / (width * height)));
+    return {w,h,x,y,ppi,loss,paperW,paperH};
+  }
+
+  return {capacity, estimate, favorites, film, schedule, crop};
 })();
 if (typeof module !== 'undefined') module.exports = FieldTools;

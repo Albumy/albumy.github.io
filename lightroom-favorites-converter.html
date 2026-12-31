@@ -5,32 +5,38 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Lightroom favorites converter | Albumy Field Kit</title>
-<meta name="description" content="Turn a gallery’s CSV or text export into a filename search for Lightroom Classic.">
+<meta name="description" content="Convert a list of gallery favorites to a Lightroom Classic filename search. Remove export suffixes, paths and duplicates.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="kit.css">
-<script defer src="tools.js"></script><script defer src="exif.js"></script><script defer src="app.js"></script>
+
 <link rel="canonical" href="https://albumy.github.io/lightroom-favorites-converter.html">
+<script defer src="tools.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body data-tool="picks">
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html"><img src="mark.svg" width="29" height="29" alt="">Albumy<span>Field Kit</span></a>
 <a class="back" href="index.html">← All tools</a></header>
 <main id="main"><div class="intro"><div><div class="kicker">02 &nbsp; / &nbsp; Select</div>
- <h1>Lightroom favorites converter</h1><p>Turn a gallery’s CSV or text export into a filename search for Lightroom Classic.</p></div><div class="seal c1"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 29v48h60V65M25 17v48h60V17zM25 55l19-20 10 9 9-7 22 21"/><circle cx="70" cy="29" r="5"/><path d="M45 82l7 7 16-16"/></svg></div></div>
+<h1>Lightroom favorites converter</h1><p>The gallery says <code>DSC_1022-Edit.jpg</code>. Your RAW is <code>DSC_1022.CR3</code>. Paste the couple’s picks below and take off the extra “-Edit” in one go.</p></div><div class="seal c1"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 29v48h60V65M25 17v48h60V17zM25 55l19-20 10 9 9-7 22 21"/><circle cx="70" cy="29" r="5"/><path d="M45 82l7 7 16-16"/></svg></div></div>
 <div class="split"><section class="panel">
-<h2>Client favorites</h2><p>Use one filename per line or a CSV with a Filename column. Paths are removed automatically.</p>
+<h2>The couple’s picks</h2><p>Paste one filename per line. If your spreadsheet has more than one column, label the one you want “Filename”.</p>
 <label class="browse">Import TXT, TSV or CSV<input id="picks-file" type="file" accept=".csv,.tsv,.txt"></label>
-<label>File list<textarea id="list" rows="7" placeholder="DSC_1022-Edit.jpg&#10;DSC_1157-Edit.jpg" spellcheck="false"></textarea></label>
-<label>Remove a final suffix, if needed<input id="suffix" type="text" placeholder="-Edit" maxlength="100"></label>
+<label>Filenames<textarea id="list" rows="7" placeholder="DSC_1022-Edit.jpg&#10;DSC_1157-Edit.jpg" spellcheck="false"></textarea></label>
+<label>Remove this ending, if needed<input id="suffix" type="text" placeholder="-Edit" maxlength="100"></label>
 <label class="tick"><input type="checkbox" id="ext"> Keep file extensions</label>
 <div class="actions"><button id="sample" class="quiet">Try an example</button><button class="quiet" id="clear">Clear</button></div>
-</section><section class="result"><span class="kicker">Unique filenames</span><strong id="total">0</strong>
-<label>Lightroom search<textarea id="output" rows="5" readonly></textarea></label>
-<div class="actions"><button id="copy">Copy search</button><button id="download" class="quiet">Save TXT</button></div>
+</section><section class="result"><span class="kicker">Photos to find</span><strong id="total">0</strong>
+<label>Paste this into Lightroom Classic<textarea id="output" rows="5" readonly></textarea></label>
+<div class="actions"><button id="copy">Copy search</button><button id="download" class="quiet">Save list</button></div>
 <p id="status" role="status"></p><p id="feedback" role="status"></p></section></div>
-<section class="note"><h2>In Lightroom Classic</h2><p>Open the wedding folder in Library, show the filter bar, then choose <b>Text → Filename → Contains</b>. Paste the space-separated terms and compare the result count with your original selection. Use smaller batches for long lists.</p><p>Partial matches are possible. Spaces inside names can split a search term. Review these separately before editing. The TXT download keeps one name per line. This tool has no access to your catalog.</p></section>
-<noscript>Enable JavaScript to use the interactive features.</noscript>
+<section class="note"><h2>What if Lightroom finds too many?</h2>
+<p>In Library, select just this wedding’s folder. Open the filter bar, choose <b>Text → Filename → Contains</b> and paste the search above.</p>
+<p>“Contains” will also find <code>DSC_1022</code> inside <code>DSC_10220</code>. Compare the count with the couple’s list and check any extras. If your filenames have spaces, look those up individually. For a long list, try a few dozen at a time.</p></section>
+<noscript>Turn on JavaScript to use this tool.</noscript>
+<p class="further">Working with a Pixieset list? <a href="pixieset-vs-albumy.html">See why a search can return extra RAWs.</a></p>
+<nav class="related" aria-label="Related tools"><a href="wedding-gallery-delivery-checklist.html">Gallery delivery checklist →</a><a href="photo-print-crop-calculator.html">Print crop preview →</a></nav>
 </main>
-<footer><div>Made by <a href="https://albumy.pro/" rel="noreferrer">Albumy ↗︎</a> for wedding photographers</div>
-<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a> &nbsp; · &nbsp; <a href="mailto:support@albumy.pro">support@albumy.pro</a></div></footer>
+<footer><div>Built by <a href="https://albumy.pro/" rel="noreferrer">Albumy</a> · <a href="mailto:support@albumy.pro">support@albumy.pro</a></div>
+<div><a href="https://github.com/Albumy/albumy.github.io" rel="noreferrer">Source code</a> &nbsp; · &nbsp; <a href="LICENSE">MIT license</a></div></footer>
 </body></html>
