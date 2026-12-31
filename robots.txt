@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albumy.github.io/sitemap.xml
